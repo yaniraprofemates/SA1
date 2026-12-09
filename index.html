@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA 1. De los naturales a los enteros: Matemáticas para la vida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .block-btn.active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.25);
+        }
+        .block-section { display: none; animation: fadeIn 0.25s ease-in-out; }
+        .block-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .theory-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+            border-left: 5px solid #4f46e5;
+        }
+        .example-box {
+            background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
+        }
+        .exercise-card {
+            background-color: #ffffff;
+            border-left: 5px solid #0d9488;
+        }
+        @media print {
+            nav, .no-print { display: none !important; }
+            .block-section { display: block !important; page-break-after: always; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-amber-400 text-slate-900 font-extrabold text-xs px-2.5 py-0.5 rounded uppercase tracking-wider mb-1">
+                        Matemáticas · Situación de Aprendizaje 1
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+                        SA 1. De los naturales a los enteros: Matemáticas para la vida
+                    </h1>
+                    <p class="text-indigo-200 text-sm mt-1">
+                        Material didáctico original elaborado por Yanira Hernández González · Uso personal y académico
+                    </p>
+                </div>
+                <div class="flex gap-2 no-print">
+                    <button onclick="showAllBlocks()" class="px-4 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold rounded-lg border border-white/20 transition">
+                        <i class="fa-solid fa-layer-group mr-1"></i> Ver todo junto
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold rounded-lg shadow transition">
+                        <i class="fa-solid fa-print mr-1"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN POR BLOQUES -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs md:text-sm">
+                <button onclick="selectBlock(1)" id="btn-1" class="block-btn active px-3.5 py-2 rounded-lg border border-slate-200 font-semibold whitespace-nowrap transition">
+                    1. Sistema de numeración
+                </button>
+                <button onclick="selectBlock(2)" id="btn-2" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    2. Representación en ℕ
+                </button>
+                <button onclick="selectBlock(3)" id="btn-3" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    3. Aproximación en ℕ
+                </button>
+                <button onclick="selectBlock(4)" id="btn-4" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    4. Operaciones, potencias y raíces
+                </button>
+                <button onclick="selectBlock(5)" id="btn-5" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    5. Operaciones combinadas (ℕ)
+                </button>
+                <button onclick="selectBlock(6)" id="btn-6" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    6. Problemas (ℕ)
+                </button>
+                <button onclick="selectBlock(7)" id="btn-7" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    7. Los números enteros (ℤ)
+                </button>
+                <button onclick="selectBlock(8)" id="btn-8" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    8. Recta, orden y opuesto (ℤ)
+                </button>
+                <button onclick="selectBlock(9)" id="btn-9" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    9. Operaciones en ℤ
+                </button>
+                <button onclick="selectBlock(10)" id="btn-10" class="block-btn px-3.5 py-2 rounded-lg border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">
+                    10. Problemas (ℤ)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 1: SISTEMA DE NUMERACIÓN                           -->
+        <!-- ========================================================= -->
+        <section id="block-1" class="block-section active space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">1. Sistema de numeración</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 1 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                    El sistema de numeración que utilizamos actualmente es el <strong>decimal</strong>. Consta de diez símbolos o cifras (<strong>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</strong>) y se rige por estas normas:
+                </p>
+                <ul class="list-disc pl-6 space-y-1.5 text-slate-700">
+                    <li>Se definen <strong>órdenes de unidades</strong>: unidades, decenas, centenas...</li>
+                    <li>Diez unidades de un orden hacen una unidad del orden inmediato superior.</li>
+                    <li>El valor de una cifra depende del lugar que ocupe (<strong>sistema de tipo posicional</strong>).</li>
+                </ul>
+
+                <div class="example-box p-4 rounded-lg space-y-3">
+                    <p class="font-bold text-indigo-900 text-sm">Veamos un ejemplo:</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full max-w-xl mx-auto text-center border-collapse bg-white rounded-lg overflow-hidden shadow-xs text-sm">
+                            <thead>
+                                <tr class="bg-indigo-700 text-white font-bold">
+                                    <th class="border border-indigo-600 p-2">UMM</th>
+                                    <th class="border border-indigo-600 p-2">CM</th>
+                                    <th class="border border-indigo-600 p-2">DM</th>
+                                    <th class="border border-indigo-600 p-2">UM</th>
+                                    <th class="border border-indigo-600 p-2">C</th>
+                                    <th class="border border-indigo-600 p-2">D</th>
+                                    <th class="border border-indigo-600 p-2">U</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="font-bold text-base">
+                                    <td class="border border-slate-300 p-2 bg-amber-100 text-amber-900">4</td>
+                                    <td class="border border-slate-300 p-2">7</td>
+                                    <td class="border border-slate-300 p-2">8</td>
+                                    <td class="border border-slate-300 p-2 bg-amber-100 text-amber-900">4</td>
+                                    <td class="border border-slate-300 p-2">3</td>
+                                    <td class="border border-slate-300 p-2">0</td>
+                                    <td class="border border-slate-300 p-2 bg-amber-100 text-amber-900">4</td>
+                                </tr>
+                                <tr class="text-xs text-indigo-700 font-semibold">
+                                    <td class="border border-slate-300 p-1.5">↓<br>4.000.000 U</td>
+                                    <td class="border border-slate-300 p-1.5"></td>
+                                    <td class="border border-slate-300 p-1.5"></td>
+                                    <td class="border border-slate-300 p-1.5">↓<br>4.000 U</td>
+                                    <td class="border border-slate-300 p-1.5"></td>
+                                    <td class="border border-slate-300 p-1.5"></td>
+                                    <td class="border border-slate-300 p-1.5">↓<br>4 U</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm text-indigo-900 text-center font-medium">
+                        La cifra <strong>4</strong> tiene diferente valor según el orden de unidades que ocupa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 1
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">1. Teniendo en cuenta el sistema de numeración decimal:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> ¿Cuántas decenas hacen 3 millares?</li>
+                            <li><strong>b.</strong> ¿Cuántas centenas hacen una decena de millar?</li>
+                            <li><strong>c.</strong> ¿Cuántas centenas hay en 5 unidades de millón?</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">2. Completa en tu cuaderno:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 500 D = .......... C = .......... UM</div>
+                            <div><strong>b.</strong> 3000 C = .......... UM = .......... DM</div>
+                            <div><strong>c.</strong> 6 UM = .......... C = .......... D</div>
+                            <div><strong>d.</strong> 8 CM = .......... DM = .......... D</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">3. Expresa en cifras los siguientes números:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Tres millones cuatrocientos cinco mil ciento veinte.</li>
+                            <li><strong>b.</strong> Cincuenta mil ochocientos treinta y nueve.</li>
+                            <li><strong>c.</strong> Mil seis.</li>
+                            <li><strong>d.</strong> Doscientos ocho mil quinientos setenta y siete.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">4. Coloca los siguientes números en la tabla y también escribe cómo se leen:</p>
+                        <ul class="list-none pl-4 mt-1 mb-3 space-y-1">
+                            <li><strong>a.</strong> 230.157</li>
+                            <li><strong>b.</strong> 60.038</li>
+                            <li><strong>c.</strong> 4.899.563</li>
+                            <li><strong>d.</strong> 5.020</li>
+                            <li><strong>e.</strong> 670.983</li>
+                        </ul>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center border-collapse border border-slate-300 text-sm">
+                                <thead class="bg-slate-100 font-bold">
+                                    <tr>
+                                        <th class="border border-slate-300 p-2">Número</th>
+                                        <th class="border border-slate-300 p-2">UMM</th>
+                                        <th class="border border-slate-300 p-2">CM</th>
+                                        <th class="border border-slate-300 p-2">DM</th>
+                                        <th class="border border-slate-300 p-2">UM</th>
+                                        <th class="border border-slate-300 p-2">C</th>
+                                        <th class="border border-slate-300 p-2">D</th>
+                                        <th class="border border-slate-300 p-2">U</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-300 p-2 font-semibold">230.157</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 font-semibold">60.038</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 font-semibold">4.899.563</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 font-semibold">5.020</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 font-semibold">670.983</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">5. En el sistema de numeración decimal, indica si es verdadero o falso:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Si cambias de lugar las cifras, cambia el valor del número.</li>
+                            <li><strong>b.</strong> Si añades un cero a la derecha de un número, su valor se multiplica por 10.</li>
+                            <li><strong>c.</strong> Si añades un cero a la izquierda de un número, el valor se divide entre 10.</li>
+                            <li><strong>d.</strong> Medio millar equivale a cinco decenas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 2: REPRESENTACIÓN DE LOS NÚMEROS NATURALES         -->
+        <!-- ========================================================= -->
+        <section id="block-2" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">2. Representación de los números naturales</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 2 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <p class="text-slate-700">
+                    Los números naturales son números ordenados; se pueden relacionar mediante los signos:
+                </p>
+                <div class="flex gap-6 justify-center font-bold text-lg text-indigo-900">
+                    <span class="bg-white px-4 py-2 rounded-lg border border-indigo-200 shadow-xs">&lt; menor que</span>
+                    <span class="bg-white px-4 py-2 rounded-lg border border-indigo-200 shadow-xs">&gt; mayor que</span>
+                </div>
+                <p class="text-slate-700">Se representan en una recta ordenados de menor a mayor:</p>
+                <div class="example-box p-4 rounded-lg">
+                    <svg viewBox="0 0 500 65" class="w-full max-w-lg mx-auto">
+                        <line x1="20" y1="30" x2="475" y2="30" stroke="#312e81" stroke-width="2.5"/>
+                        <polygon points="475,25 488,30 475,35" fill="#312e81"/>
+                        <g fill="#312e81" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+                            <line x1="40" y1="22" x2="40" y2="38" stroke="#312e81" stroke-width="2"/><text x="40" y="55">0</text>
+                            <line x1="120" y1="22" x2="120" y2="38" stroke="#312e81" stroke-width="2"/><text x="120" y="55">1</text>
+                            <line x1="200" y1="22" x2="200" y2="38" stroke="#312e81" stroke-width="2"/><text x="200" y="55">2</text>
+                            <line x1="280" y1="22" x2="280" y2="38" stroke="#312e81" stroke-width="2"/><text x="280" y="55">3</text>
+                            <line x1="360" y1="22" x2="360" y2="38" stroke="#312e81" stroke-width="2"/><text x="360" y="55">4</text>
+                            <line x1="440" y1="22" x2="440" y2="38" stroke="#312e81" stroke-width="2"/><text x="440" y="55">5</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 2
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">6. Ordena los siguientes números utilizando los signos &lt;, &gt; de mayor a menor:</p>
+                        <p class="pl-4 mt-1 font-mono text-indigo-800 font-semibold">6.030, 6.300, 63.000, 6.003, 60.300, 6.303</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">7. Escribe cuatro números anteriores y posteriores a 8.475.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">8. Ordena los siguientes números:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a. De forma creciente (de menor a mayor):</strong> 25.436; 551.940; 75.000; 604.510; 406.510</li>
+                            <li><strong>b. De forma decreciente (de mayor a menor):</strong> 515.940; 551.940; 141.126; 3.325.126; 48.145; 95.324</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">9. Escribe si la siguiente relación es verdadera o falsa:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 5.728 &gt; 5.428</div>
+                            <div><strong>b.</strong> 93.010 &lt; 93.100</div>
+                            <div><strong>c.</strong> 58.724 &lt; 39.983</div>
+                            <div><strong>d.</strong> 12.400 &lt; 10.000 + 2.000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 3: APROXIMACIÓN DE NÚMEROS NATURALES               -->
+        <!-- ========================================================= -->
+        <section id="block-3" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">3. Aproximación de números naturales</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 3 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <div class="space-y-3 text-slate-700">
+                    <p>
+                        <strong>Truncar</strong> un número a un cierto orden consiste en sustituir por ceros las cifras de los órdenes inferiores a él.
+                    </p>
+                    <p>
+                        Para <strong>redondear</strong> un número a un cierto orden nos fijamos en la cifra del orden siguiente:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Si es <strong>mayor o igual que 5</strong>, sumamos una unidad a la cifra que estamos redondeando.</li>
+                        <li>Si es <strong>menor que 5</strong>, mantenemos la cifra como está.</li>
+                    </ul>
+                    <p class="text-sm italic text-indigo-900">Después, se trunca el número obtenido.</p>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 3
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">10. Aproxima los siguientes números según lo que te pidan:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Trunca a las decenas los números 13.548 y 327.697.</li>
+                            <li><strong>b.</strong> Trunca a las centenas los números 23.456 y 197.324.</li>
+                            <li><strong>c.</strong> Trunca a las unidades de millar los números 19.823 y 1.234.321.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">11. Escribe dos números que truncados a las centenas den como resultado 7.400.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">12. Aproxima los siguientes números según lo que te pidan:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Redondea a las decenas los números 13.548 y 327.697.</li>
+                            <li><strong>b.</strong> Redondea a las centenas los números 23.456 y 197.324.</li>
+                            <li><strong>c.</strong> Redondea a las unidades de millar los números 19.823 y 1.234.321.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">13. Escribe dos números que redondeados a las centenas den como resultado 7.400.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold mb-2">14. Completa la siguiente tabla:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center border-collapse border border-slate-300 text-sm">
+                                <thead class="bg-slate-100 font-bold">
+                                    <tr>
+                                        <th class="border border-slate-300 p-2 text-left">Aproximación</th>
+                                        <th class="border border-slate-300 p-2">2.314</th>
+                                        <th class="border border-slate-300 p-2">1.325</th>
+                                        <th class="border border-slate-300 p-2">4.300</th>
+                                        <th class="border border-slate-300 p-2">937</th>
+                                        <th class="border border-slate-300 p-2">1.554</th>
+                                        <th class="border border-slate-300 p-2">1.665</th>
+                                        <th class="border border-slate-300 p-2">9.555</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-300 p-2 text-left font-semibold">Trunca a las centenas</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 text-left font-semibold">Redondea a las decenas</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                    <tr><td class="border border-slate-300 p-2 text-left font-semibold">Redondea a las u. millar</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">15. Nos encontramos con un cartel de "SE VENDE" un piso por 158.180 €. Dadas las siguientes aproximaciones: 100.000 €, 158.000 €, 158.200 € y 160.000 €:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> ¿Cuál te parece la aproximación más cercana al precio real?</li>
+                            <li><strong>b.</strong> ¿Cuál te parece la más adecuada para una información coloquial si has olvidado el precio exacto de venta del piso?</li>
+                            <li><strong>c.</strong> ¿Cuál de las aproximaciones es un redondeo a las centenas?</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">16. El Ayuntamiento de La Orotava ha presupuestado 239.627 € para rehabilitar un área deportiva. ¿Qué cifra darías para comunicar ese dato en una conversación informal? ¿Qué tipo de aproximación has hecho?</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">17. Lee la siguiente noticia y aproxima el número de turistas a los millones y el gasto a los miles de millones:</p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-1.5 text-sm italic text-slate-700">
+                            «En 2018 visitaron España <strong>82.600.000 turistas</strong> que gastaron <strong>89.678 millones de euros</strong>.»
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 4: OPERACIONES CON NÚMEROS NATURALES               -->
+        <!-- ========================================================= -->
+        <section id="block-4" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">4. Operaciones con números naturales</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 4 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-6">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+
+                <!-- SUMA Y RESTA -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">La Suma</h3>
+                        <p class="text-sm text-slate-700">Sumar es unir, juntar, añadir. Ejemplo (aforo ocupado en gradas este 11.576 y oeste 9.006):</p>
+                        <p class="font-mono text-sm font-bold text-indigo-800">11.576 + 9.006 = 20.582</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li><strong>Propiedad conmutativa:</strong> El orden de los sumandos no varía la suma: <code>a + b = b + a</code>. Ej: <code>34 + 16 = 16 + 34 = 50</code>.</li>
+                            <li><strong>Propiedad asociativa:</strong> El resultado es independiente de cómo se agrupen los sumandos: <code>(a + b) + c = a + (b + c)</code>. Ej: <code>(18 + 3) + 17 = 18 + (3 + 17) = 38</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">La Resta</h3>
+                        <p class="text-sm text-slate-700">Restar es quitar, suprimir, hallar lo que falta o lo que sobra (calcular la diferencia). Ejemplo (localidades vacías sobre un aforo total de 25.342):</p>
+                        <p class="font-mono text-sm font-bold text-indigo-800">25.342 (M) - 20.582 (S) = 4.760 (D)</p>
+                        <p class="text-sm text-slate-700"><strong>Relaciones entre suma y resta:</strong></p>
+                        <div class="example-box p-2.5 rounded text-xs font-mono text-indigo-950">
+                            M - S = D &nbsp;→&nbsp; M = S + D &nbsp;|&nbsp; S = M - D
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MULTIPLICACIÓN Y DIVISIÓN -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">La Multiplicación</h3>
+                        <p class="text-sm text-slate-700">Forma abreviada de realizar una suma repetida de sumandos iguales. Ej: <code>35 · 20.582 = 720.370 €</code>.</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li><strong>Propiedad conmutativa:</strong> <code>a · b = b · a</code></li>
+                            <li><strong>Propiedad asociativa:</strong> <code>(a · b) · c = a · (b · c)</code></li>
+                            <li><strong>Propiedad distributiva:</strong><br>
+                                <code>a · (b + c) = a · b + a · c</code><br>
+                                <code>a · (b - c) = a · b - a · c</code>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">La División</h3>
+                        <p class="text-sm text-slate-700">Repartir un todo entre varios, en partes iguales, para averiguar cuánto le toca a cada uno.</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li><strong>División exacta</strong> (el resto es cero): <code>D = d · c</code></li>
+                            <li><strong>División entera</strong> (el resto es distinto de cero): <code>D = d · c + r</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- POTENCIAS Y RAÍCES -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">Las Potencias</h3>
+                        <p class="text-sm text-slate-700">Forma abreviada de escribir una multiplicación de factores iguales: <code>a<sup>n</sup> = a · a · ... · a</code> (<em>n</em> veces), donde <strong>a</strong> es la <em>base</em> y <strong>n</strong> el <em>exponente</em>.</p>
+                        <p class="text-xs text-slate-600">Ejemplos: 7<sup>2</sup> ("siete al cuadrado"), 2<sup>3</sup> ("dos al cubo"), 5<sup>4</sup> ("cinco a la cuarta"). Potencias de 10: 10<sup>4</sup> = 10.000, 10<sup>3</sup> = 1.000.</p>
+                        <div class="example-box p-3 rounded text-xs space-y-1 text-indigo-950">
+                            <p class="font-bold">Propiedades de las potencias:</p>
+                            <p>• Producto misma base: <code>a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></code> (Ej: <code>7<sup>3</sup> · 7<sup>5</sup> = 7<sup>8</sup></code>)</p>
+                            <p>• Cociente misma base: <code>a<sup>m</sup> : a<sup>n</sup> = a<sup>m-n</sup></code> (Ej: <code>6<sup>9</sup> : 6<sup>4</sup> = 6<sup>5</sup></code>)</p>
+                            <p>• Potencia de una potencia: <code>(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></code> (Ej: <code>(3<sup>4</sup>)<sup>7</sup> = 3<sup>28</sup></code>)</p>
+                            <p>• Exponente 0 y 1: <code>a<sup>0</sup> = 1</code> &nbsp;|&nbsp; <code>a<sup>1</sup> = a</code></p>
+                            <p>• Mismo exponente: <code>2<sup>5</sup> · 8<sup>5</sup> = (2 · 8)<sup>5</sup> = 16<sup>5</sup></code> &nbsp;|&nbsp; <code>10<sup>3</sup> : 2<sup>3</sup> = 5<sup>3</sup></code></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">Raíces Cuadradas</h3>
+                        <p class="text-sm text-slate-700">La raíz cuadrada exacta de un número natural es aquel número que elevado al cuadrado es igual al número dado:</p>
+                        <div class="example-box p-3 rounded text-center font-bold text-indigo-900">
+                            √a = b &nbsp;⇔&nbsp; b<sup>2</sup> = a
+                        </div>
+                        <p class="text-sm text-slate-700">Donde <strong>a</strong> es el <em>radicando</em>, <strong>b</strong> es la <em>raíz</em> y <strong>√</strong> es el <em>signo radical</em>.</p>
+                        <p class="text-sm text-indigo-800 font-semibold">Ejemplo: √25 = 5 porque 5<sup>2</sup> = 25 (es exacta).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 4
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">18. Calcula:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 254 + 78 + 136 =</div>
+                            <div><strong>b.</strong> 340 + 255 - 429 =</div>
+                            <div><strong>c.</strong> 1.526 - 831 + 63 =</div>
+                            <div><strong>d.</strong> 1.350 - 1.107 - 58 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">19. Calcula el resultado sin resolver la operación:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 19 · 10 =</div>
+                            <div><strong>b.</strong> 12 · 100 =</div>
+                            <div><strong>c.</strong> 15 · 1.000 =</div>
+                            <div><strong>d.</strong> 140 · 10 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">20. Averigua el cociente y el resto de cada operación:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 96 : 13 =</div>
+                            <div><strong>b.</strong> 713 : 31 =</div>
+                            <div><strong>c.</strong> 5.309 : 7 =</div>
+                            <div><strong>d.</strong> 7.029 : 26 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">21. Calcula el número que falta:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 49 + ........ = 100</div>
+                            <div><strong>b.</strong> 72 - ........ = 29</div>
+                            <div><strong>c.</strong> ........ + 65 = 119</div>
+                            <div><strong>d.</strong> ........ - 99 = 111</div>
+                            <div><strong>e.</strong> ........ · 11 = 990</div>
+                            <div><strong>f.</strong> ........ : 90 = 101</div>
+                            <div><strong>g.</strong> 121 · ........ = 1.210</div>
+                            <div><strong>h.</strong> 54.200 : ........ = 542</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">22. Se quieren repartir 43 caramelos entre 14 niños. ¿Cuántos caramelos recibirá cada niño? ¿Sobra alguno?</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">23. Expresa cada producto con una potencia y calcula:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 6 · 6 =</div>
+                            <div><strong>b.</strong> 7 · 7 · 7 =</div>
+                            <div><strong>c.</strong> 4 · 4 · 4 · 4 =</div>
+                            <div><strong>d.</strong> 3 · 3 · 3 · 3 · 3 · 3 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">24. Escribe cómo se leen las siguientes potencias y exprésalas también como productos:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 3<sup>4</sup> =</div>
+                            <div><strong>b.</strong> 2<sup>7</sup> =</div>
+                            <div><strong>c.</strong> 10<sup>6</sup> =</div>
+                            <div><strong>d.</strong> 9<sup>3</sup> =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">25. Escribe en forma de potencia y calcula:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> Siete al cuadrado:</div>
+                            <div><strong>b.</strong> Cinco al cubo:</div>
+                            <div><strong>c.</strong> Tres a la cuarta:</div>
+                            <div><strong>d.</strong> Dos a la quinta:</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold mb-2">26. Completa la siguiente tabla:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center border-collapse border border-slate-300 text-sm">
+                                <thead class="bg-slate-100 font-bold">
+                                    <tr>
+                                        <th class="border border-slate-300 p-2 text-left">Números</th>
+                                        <th class="border border-slate-300 p-2">1</th>
+                                        <th class="border border-slate-300 p-2">2</th>
+                                        <th class="border border-slate-300 p-2">3</th>
+                                        <th class="border border-slate-300 p-2">4</th>
+                                        <th class="border border-slate-300 p-2">5</th>
+                                        <th class="border border-slate-300 p-2">6</th>
+                                        <th class="border border-slate-300 p-2">7</th>
+                                        <th class="border border-slate-300 p-2">8</th>
+                                        <th class="border border-slate-300 p-2">9</th>
+                                        <th class="border border-slate-300 p-2">10</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-300 p-2 text-left font-semibold">Elevado al cuadrado</td>
+                                        <td class="border border-slate-300 p-2">1</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300 p-2">49</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300 p-2">100</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 p-2 text-left font-semibold">Elevado al cubo</td>
+                                        <td class="border border-slate-300"></td><td class="border border-slate-300 p-2">8</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300 p-2">125</td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td><td class="border border-slate-300"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">27. Expresa como una única potencia:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 5<sup>2</sup> · 5<sup>2</sup> =</div>
+                            <div><strong>b.</strong> 10<sup>5</sup> · 10<sup>2</sup> =</div>
+                            <div><strong>c.</strong> 2<sup>6</sup> : 2<sup>2</sup> =</div>
+                            <div><strong>d.</strong> 3<sup>8</sup> : 3<sup>5</sup> =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">28. Calcula las siguientes raíces:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> √49 =</div>
+                            <div><strong>b.</strong> √64 =</div>
+                            <div><strong>c.</strong> √100 =</div>
+                            <div><strong>d.</strong> √81 =</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 5: OPERACIONES COMBINADAS                          -->
+        <!-- ========================================================= -->
+        <section id="block-5" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">5. Operaciones combinadas</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 5 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <p class="text-slate-700">Cuando aparecen varias operaciones combinadas, se debe respetar el siguiente orden de prioridad:</p>
+                <ol class="list-decimal pl-6 space-y-1 font-medium text-slate-800">
+                    <li>Paréntesis y corchetes, empezando por los de dentro.</li>
+                    <li>Potencias y raíces.</li>
+                    <li>Multiplicaciones y divisiones (de izquierda a derecha).</li>
+                    <li>Sumas y restas (de izquierda a derecha).</li>
+                </ol>
+                <div class="example-box p-3.5 rounded-lg font-mono text-sm text-indigo-950">
+                    <strong>Ejemplo:</strong> 2 + 3 · (7 - 4) = 2 + 3 · 3 = 2 + 9 = <strong>11</strong>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 5
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">29. Calcula las siguientes operaciones combinadas teniendo en cuenta la jerarquía de las operaciones:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> (15 - 3) - 8 + (3 + 6) =</li>
+                            <li><strong>b.</strong> (12 - 9) + 1 - (9 - 6) =</li>
+                            <li><strong>c.</strong> 5 · (2 + 4) - 6 =</li>
+                            <li><strong>d.</strong> 2 · (12 - 9) + 1 - (9 - 6) =</li>
+                            <li><strong>e.</strong> 3 · 4 + 2 · 9 - 3 · 5 =</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">30. Resuelve las siguientes operaciones:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> 6 + 2 · (5 + 7) =</li>
+                            <li><strong>b.</strong> 3 · 4 + 9 : (10 - 1) =</li>
+                            <li><strong>c.</strong> 5 + 6 · 3 - 2 =</li>
+                            <li><strong>d.</strong> (14 - 6) : 4 + 2 · (5 - 1) =</li>
+                            <li><strong>e.</strong> (5 + 1) · (3 + 2 · 3 + 1) =</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">31. Calcula:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> 2<sup>5</sup> - (8 - 3) - 3<sup>2</sup> =</li>
+                            <li><strong>b.</strong> (3 · 5 - 2 · 4)<sup>2</sup> =</li>
+                            <li><strong>c.</strong> (9 - 7)<sup>4</sup> - (2 + 1)<sup>2</sup> =</li>
+                            <li><strong>d.</strong> √25 - 2<sup>2</sup> + (9 : 3 + 7)<sup>2</sup> =</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 6: PROBLEMAS CON NÚMEROS NATURALES                 -->
+        <!-- ========================================================= -->
+        <section id="block-6" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">6. Problemas (Números naturales)</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 6 de 10</span>
+            </div>
+
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-lightbulb"></i> Resolución de Problemas
+                </div>
+
+                <div class="space-y-3.5 text-slate-800 leading-relaxed">
+                    <p><strong>32.</strong> En un partido de baloncesto, los máximos anotadores han sido Juan, Jorge y Mario. Juan ha logrado 19 puntos, Jorge 5 puntos más que Juan y Mario 7 puntos menos que Jorge. ¿Cuántos puntos ha metido cada uno? ¿Cuántos obtuvieron entre los tres?</p>
+                    <p><strong>33.</strong> Los alumnos de 1.º ESO se han ido de viaje de fin de curso. Sabiendo que entre profes y alumnos fueron 60 y que el viaje les ha costado 22.050 € en total, ¿cuánto tuvo que pagar cada uno?</p>
+                    <p><strong>34.</strong> Cada fin de semana Luis recibe 6 € y gasta 4 €. ¿Cuántas semanas han de pasar para que ahorre 18 €?</p>
+                    <p><strong>35.</strong> María tiene que ir todos los días en guagua al instituto. Su casa está a 6 km de distancia. ¿Cuántos kilómetros recorre en la guagua a la semana?</p>
+                    <div>
+                        <p><strong>36.</strong> Nacho prepara una fiesta y compra varias botellas de refresco de 2 litros cada una. Compra 12 botellas de naranja, 12 de limón y 12 de cola.</p>
+                        <ul class="list-none pl-4 mt-1">
+                            <li><strong>a.</strong> ¿Cuántos litros ha comprado?</li>
+                            <li><strong>b.</strong> Si cada botella cuesta 2 €, ¿cuánto dinero se ha gastado?</li>
+                        </ul>
+                    </div>
+                    <p><strong>37.</strong> ¿Cuántos azulejos necesita Jorge para cubrir una pared cuadrada, si en la primera fila ha colocado cinco?</p>
+                    <p><strong>38.</strong> Inventa un enunciado de un problema cuya solución sea <code>240 · 5 = 1200</code>.</p>
+                    <div>
+                        <p><strong>39.</strong> Juan ahorra 18 € a la semana y tiene 540 € en su cuenta del banco.</p>
+                        <ul class="list-none pl-4 mt-1">
+                            <li><strong>a.</strong> ¿Cuántas semanas ha estado ahorrando?</li>
+                            <li><strong>b.</strong> Si se quiere comprar una bicicleta de 900 €, ¿cuántas semanas debe esperar?</li>
+                        </ul>
+                    </div>
+                    <p><strong>40.</strong> Rafael y Marisa cobran 140 € por repartir propaganda. Rafael ha repartido 3 paquetes de folletos y Marisa 4 paquetes. ¿Cuánto dinero le corresponde a cada uno?</p>
+                    <p><strong>41.</strong> Alberto tiene una deuda de 78 € con el banco. Manuel debe 17 € más que Alberto y Alicia debe 33 € menos que Manuel. ¿Cuánto dinero le deben al banco entre los tres?</p>
+                    <p><strong>42.</strong> Ana ha enviado la última semana 40 mensajes con su móvil. A su hermano Álvaro le ha mandado cinco; a sus padres, tres más que a Álvaro, y al grupo de amigos, el resto. ¿Cuántos mensajes ha mandado a sus amigos?</p>
+                    <p><strong>43.</strong> Un comerciante ha vendido 725 cajas de peras. Ha enviado ya cuatro furgonetas con 85 cajas cada una. ¿Cuántas cajas le quedan por enviar?</p>
+                    <p><strong>44.</strong> Todo el alumnado de 1.º y 2.º ESO se va de excursión. En total son 145 alumnos y en cada guagua hay 53 plazas. ¿Cuántas guaguas se necesitan?</p>
+                    <p><strong>45.</strong> Un librero compra en un almacén una remesa de 40 libros a 10 € cada uno, y los vende en su tienda a 13 € cada uno. ¿Qué ganancia ha obtenido por la venta de todos los libros?</p>
+                    <p><strong>46.</strong> Al agrupar al alumnado de un instituto en clases de 25 alumnos, sobran 16. Si se sabe que hay 19 clases, ¿cuántos alumnos tiene el instituto?</p>
+                    <div>
+                        <p><strong>47.</strong> El suelo del patio de mi instituto es cuadrado y tiene 256 baldosas cuadradas en el suelo.</p>
+                        <ul class="list-none pl-4 mt-1">
+                            <li><strong>a.</strong> ¿Cuántas baldosas tiene cada lado?</li>
+                            <li><strong>b.</strong> Si pintamos de rojo las que están en el borde del patio, ¿cuántas baldosas pintaríamos?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 7: LOS NÚMEROS ENTEROS                             -->
+        <!-- ========================================================= -->
+        <section id="block-7" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">7. Los números enteros</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 7 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <p class="text-slate-700">El conjunto de los números enteros está formado por:</p>
+                <ul class="list-disc pl-6 space-y-1 text-slate-700">
+                    <li>El número <strong>cero</strong> (0).</li>
+                    <li>Los números naturales distintos de cero precedidos por el signo <strong>+</strong>, que se llaman <strong>enteros positivos</strong>: <code>+1, +2, +3, +4, ...</code></li>
+                    <li>Los números naturales distintos de cero precedidos por el signo <strong>-</strong>, que se llaman <strong>enteros negativos</strong>: <code>-1, -2, -3, -4, ...</code></li>
+                </ul>
+                <div class="example-box p-4 rounded-lg text-center space-y-2">
+                    <p class="text-sm text-indigo-900">El conjunto de los números enteros se representa por <strong>ℤ</strong>, es decir:</p>
+                    <p class="font-mono font-bold text-base text-indigo-950">ℤ = { ..., -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, ... }</p>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 7
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">48. Asocia un número positivo o negativo a cada una de las siguientes situaciones:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Mercedes tiene 2.500 € ahorrados.</li>
+                            <li><strong>b.</strong> Miguel debe 150 €.</li>
+                            <li><strong>c.</strong> El termómetro marca 18 °C.</li>
+                            <li><strong>d.</strong> El termómetro marca tres grados bajo cero.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">49. Escribe tres situaciones en las que sea necesario el uso de números enteros.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">50. ¿Qué números asocias a la variación que expresa cada enunciado?</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> La temperatura ha bajado de 21 °C a 18 °C.</li>
+                            <li><strong>b.</strong> La semana pasada tenía 37 € en la hucha y ahora solo tengo 34 €.</li>
+                            <li><strong>c.</strong> Ha amanecido a 2° bajo cero y ahora, a mediodía, marca 3 °C.</li>
+                            <li><strong>d.</strong> Llegué a casa de mi abuelo con seis euros en mi cartera, me dio la paga y ahora salgo con 16 €.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 8: REPRESENTACIÓN DE LOS NÚMEROS ENTEROS           -->
+        <!-- ========================================================= -->
+        <section id="block-8" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">8. Representación de los números enteros</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 8 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+                <p class="text-slate-700">Los números enteros se representan sobre la recta de la siguiente manera:</p>
+                <ol class="list-decimal pl-6 space-y-1 text-slate-700">
+                    <li>Se gradúa la recta.</li>
+                    <li>Se fija un punto que será el origen y ahí colocaremos el <strong>cero</strong>.</li>
+                    <li>A la <strong>derecha</strong> del cero vamos colocando los números positivos y a la <strong>izquierda</strong> los negativos.</li>
+                </ol>
+
+                <div class="example-box p-4 rounded-lg">
+                    <svg viewBox="0 0 620 80" class="w-full max-w-2xl mx-auto">
+                        <line x1="20" y1="40" x2="600" y2="40" stroke="#312e81" stroke-width="2.5"/>
+                        <polygon points="20,35 7,40 20,45" fill="#312e81"/>
+                        <polygon points="600,35 613,40 600,45" fill="#312e81"/>
+                        <g font-family="Inter, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
+                            <line x1="60" y1="32" x2="60" y2="48" stroke="#dc2626" stroke-width="2"/><text x="60" y="65" fill="#dc2626">-5</text>
+                            <line x1="110" y1="32" x2="110" y2="48" stroke="#dc2626" stroke-width="2"/><text x="110" y="65" fill="#dc2626">-4</text>
+                            <line x1="160" y1="32" x2="160" y2="48" stroke="#dc2626" stroke-width="2"/><text x="160" y="65" fill="#dc2626">-3</text>
+                            <line x1="210" y1="32" x2="210" y2="48" stroke="#dc2626" stroke-width="2"/><text x="210" y="65" fill="#dc2626">-2</text>
+                            <line x1="260" y1="32" x2="260" y2="48" stroke="#dc2626" stroke-width="2"/><text x="260" y="65" fill="#dc2626">-1</text>
+                            <line x1="310" y1="28" x2="310" y2="52" stroke="#1e293b" stroke-width="3"/><text x="310" y="68" fill="#1e293b">0</text>
+                            <line x1="360" y1="32" x2="360" y2="48" stroke="#15803d" stroke-width="2"/><text x="360" y="65" fill="#15803d">+1</text>
+                            <line x1="410" y1="32" x2="410" y2="48" stroke="#15803d" stroke-width="2"/><text x="410" y="65" fill="#15803d">+2</text>
+                            <line x1="460" y1="32" x2="460" y2="48" stroke="#15803d" stroke-width="2"/><text x="460" y="65" fill="#15803d">+3</text>
+                            <line x1="510" y1="32" x2="510" y2="48" stroke="#15803d" stroke-width="2"/><text x="510" y="65" fill="#15803d">+4</text>
+                            <line x1="560" y1="32" x2="560" y2="48" stroke="#15803d" stroke-width="2"/><text x="560" y="65" fill="#15803d">+5</text>
+                            <text x="160" y="20" fill="#dc2626" font-size="11">← Enteros negativos</text>
+                            <text x="460" y="20" fill="#15803d" font-size="11">Enteros positivos →</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 mb-1">Valor absoluto</h3>
+                        <p class="text-sm text-slate-700">Es la distancia, en unidades, que separa al número del cero en la recta numérica.</p>
+                        <p class="font-mono text-sm font-bold text-indigo-800 mt-2">|-3| = 3 &nbsp;|&nbsp; |+3| = 3 &nbsp;|&nbsp; |-7| = 7 &nbsp;|&nbsp; |4| = 4</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 mb-1">Opuesto de un número entero</h3>
+                        <p class="text-sm text-slate-700">Decimos que dos números enteros son <strong>opuestos</strong> cuando están situados a la misma distancia del cero (tienen distinto signo e igual valor absoluto).</p>
+                        <p class="font-mono text-sm font-bold text-indigo-800 mt-2">Op(-5) = +5 &nbsp;|&nbsp; Op(+8) = -8</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 8
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">51. Representa en la recta los siguientes números: -7, 4, -1, 7, 6, -4, -5, 3, -11.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">52. Coloca los signos de &lt;, &gt; según corresponda:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 8 ..... 3</div>
+                            <div><strong>b.</strong> -2 ..... -5</div>
+                            <div><strong>c.</strong> -8 ..... 3</div>
+                            <div><strong>d.</strong> 2 ..... -5</div>
+                            <div><strong>e.</strong> 8 ..... -3</div>
+                            <div><strong>f.</strong> -2 ..... 5</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">53. Ordena de menor a mayor:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> 5, -3, -7, 0, 1, 6, -12, -5</li>
+                            <li><strong>b.</strong> -6, -3, -9, 0, -1, -5, -12, -4</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">54. Calcula el valor absoluto y el opuesto de cada uno de los siguientes números:</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 8</div>
+                            <div><strong>b.</strong> -7</div>
+                            <div><strong>c.</strong> 11</div>
+                            <div><strong>d.</strong> -13</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">55. ¿Qué número entero es opuesto de sí mismo?</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">56. Dos números enteros opuestos distan en la recta 12 unidades. ¿Qué números son?</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">57. Verdadero o falso:</p>
+                        <ul class="list-none pl-4 mt-1 space-y-1">
+                            <li><strong>a.</strong> Todos los números enteros también son naturales.</li>
+                            <li><strong>b.</strong> Todos los números naturales también son enteros.</li>
+                            <li><strong>c.</strong> Un número positivo es siempre mayor que su opuesto.</li>
+                            <li><strong>d.</strong> Entre dos números enteros, es mayor el que tiene mayor valor absoluto.</li>
+                            <li><strong>e.</strong> El valor absoluto de cero es cero.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 9: OPERACIONES CON NÚMEROS ENTEROS                 -->
+        <!-- ========================================================= -->
+        <section id="block-9" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">9. Operaciones con números enteros</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 9 de 10</span>
+            </div>
+
+            <!-- TEORÍA -->
+            <div class="theory-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-book-open"></i> Teoría
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">Sumas y restas sin paréntesis</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                            <li>Si tienen el <strong>mismo signo</strong>, se suman los valores absolutos y se pone el signo que tengan:<br>
+                                <code>4 + 3 = 7</code> &nbsp;|&nbsp; <code>-4 - 3 = -7</code>
+                            </li>
+                            <li>Si tienen <strong>distinto signo</strong>, se restan los valores absolutos y se pone el signo del mayor:<br>
+                                <code>-4 + 3 = -1</code> &nbsp;|&nbsp; <code>+4 - 3 = +1</code>
+                            </li>
+                        </ul>
+                        <p class="text-xs font-mono text-indigo-800 bg-indigo-50 p-2 rounded">Ejemplo encadenado: 3 - 8 + 6 - 4 = -3</p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                        <h3 class="font-bold text-indigo-900">Sumas y restas con paréntesis</h3>
+                        <div class="grid grid-cols-2 gap-2 text-sm font-mono bg-indigo-50 p-2.5 rounded text-indigo-950">
+                            <div>+(+5) = +5</div>
+                            <div>+(-5) = -5</div>
+                            <div>-(+5) = -5</div>
+                            <div>-(-5) = +5</div>
+                        </div>
+                        <div class="text-xs font-mono text-slate-700 space-y-1 pt-1">
+                            <p>• (+10) + (+3) = 10 + 3 = 13</p>
+                            <p>• (-8) + (-4) = -8 - 4 = -12</p>
+                            <p>• (+5) - (+8) = 5 - 8 = -3</p>
+                            <p>• (+2) - (-6) = 2 + 6 = 8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg border border-indigo-100 space-y-2">
+                    <h3 class="font-bold text-indigo-900">Multiplicación y división de números enteros (Regla de los signos)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="example-box p-3 rounded font-mono text-indigo-950 space-y-1">
+                            <p class="font-bold text-xs uppercase text-indigo-700">Multiplicación:</p>
+                            <p>(+) · (+) = (+) &nbsp;&nbsp;|&nbsp;&nbsp; (-) · (-) = (+)</p>
+                            <p>(+) · (-) = (-) &nbsp;&nbsp;|&nbsp;&nbsp; (-) · (+) = (-)</p>
+                        </div>
+                        <div class="example-box p-3 rounded font-mono text-indigo-950 space-y-1">
+                            <p class="font-bold text-xs uppercase text-indigo-700">División:</p>
+                            <p>(+) : (+) = (+) &nbsp;&nbsp;|&nbsp;&nbsp; (-) : (-) = (+)</p>
+                            <p>(+) : (-) = (-) &nbsp;&nbsp;|&nbsp;&nbsp; (-) : (+) = (-)</p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-mono text-slate-700 pt-1">
+                        Ejemplos: (+3) · (+6) = 18 &nbsp;|&nbsp; (-2) · (-3) = 6 &nbsp;|&nbsp; (+3) · (-5) = -15 &nbsp;|&nbsp; (-2) · (-3) · (+6) = (+6) · (+6) = 36
+                    </p>
+                </div>
+            </div>
+
+            <!-- EJERCICIOS -->
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-5">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square"></i> Ejercicios del Bloque 9
+                </div>
+
+                <div class="space-y-4 text-slate-800">
+                    <div>
+                        <p class="font-bold">58. Realiza las siguientes operaciones:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 8 + 3 - 7 + 5 - 4 =</div>
+                            <div><strong>b.</strong> -6 + 5 - 4 + 8 - 9 =</div>
+                            <div><strong>c.</strong> 9 - (2 - 7 + 3) + (-2 + 6) =</div>
+                            <div><strong>d.</strong> 12 + (8 - 15) - (5 + 8) =</div>
+                            <div><strong>e.</strong> (-2) · (-5) · 4 : 2 · (-3) =</div>
+                            <div><strong>f.</strong> 3 · (-4) · (-1) : (-2) · (-7) =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">59. Resuelve las siguientes operaciones:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 5 - 6 + 2 - 4 + 1 =</div>
+                            <div><strong>b.</strong> 4 + 5 + 3 - 2 - 9 - 7 =</div>
+                            <div><strong>c.</strong> 8 + 3 - 4 - 5 + 2 =</div>
+                            <div><strong>d.</strong> -7 + 8 - 4 - 3 - 2 =</div>
+                            <div><strong>e.</strong> 3 - 4 - 5 - 6 - 7 + 2 =</div>
+                            <div><strong>f.</strong> 1 + 9 - 6 - 4 - 3 + 8 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">60. Resuelve las siguientes operaciones:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> -(+4) - (-6) + (+3) =</div>
+                            <div><strong>b.</strong> -(-3) + (-8) - (+2) =</div>
+                            <div><strong>c.</strong> (-4) - (+5) + (-6) =</div>
+                            <div><strong>d.</strong> -(-5) - (+6) + (+2) + (-4) =</div>
+                            <div><strong>e.</strong> -(+4) - (-9) + (+1) + (-2) =</div>
+                            <div><strong>f.</strong> -(-3) + (-5) + (+9) - (+6) =</div>
+                            <div><strong>g.</strong> -2 - 3 - 5 + 4 - 1 + 3 =</div>
+                            <div><strong>h.</strong> -6 - 5 + 8 - 3 + 9 - 1 + 8 =</div>
+                            <div><strong>i.</strong> -2 - 3 - 5 + 4 - 1 + 3 =</div>
+                            <div><strong>j.</strong> -4 + 7 + 6 + 2 - 8 - 2 + 3 =</div>
+                            <div><strong>k.</strong> -4 - 2 + 1 + 8 - 9 + 3 =</div>
+                            <div><strong>l.</strong> 9 - 4 + 3 - 6 + 8 - 3 + 5 =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">61. Resuelve las siguientes multiplicaciones y divisiones de enteros:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> (+20) : (-2) · (-3) =</div>
+                            <div><strong>b.</strong> (-2) · (-4) · (-3) =</div>
+                            <div><strong>c.</strong> (+2) · (-6) · (-5) =</div>
+                            <div><strong>d.</strong> (+9) : (-3) · (+2) =</div>
+                            <div><strong>e.</strong> (+8) : (-4) : (-2) =</div>
+                            <div><strong>f.</strong> (+20) : (-5) : (+2) =</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">62. Realiza las siguientes operaciones combinadas:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4 mt-1">
+                            <div><strong>a.</strong> 7 + 4 · 3 =</div>
+                            <div><strong>b.</strong> 2 · 6 - 13 =</div>
+                            <div><strong>c.</strong> 3 · 8 - 5 · 2 =</div>
+                            <div><strong>d.</strong> 3 · 4 - 3 · 2 + 21 : (-3) =</div>
+                            <div><strong>e.</strong> 18 : 2 - 3 · (8 - 4) + (-4) · (-2) =</div>
+                            <div><strong>f.</strong> 5 + 28 : (-7) - (-6) · (23 - 5 · 5) =</div>
+                            <div><strong>g.</strong> 5 · (10 - 2 · 3) + (9 · 2 - 8 · 3) - (1 + 6 · 4 - 5) + 3 · 8 - 3 · (1 + 2) =</div>
+                            <div><strong>h.</strong> 15 : 5 - 8 =</div>
+                            <div><strong>i.</strong> 7 + 5 · (-2) =</div>
+                            <div><strong>j.</strong> -8 + 3 · (-2) =</div>
+                            <div><strong>k.</strong> (-2) · (5 - 9) + 6 · (3 - 5) =</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 10: PROBLEMAS CON NÚMEROS ENTEROS                  -->
+        <!-- ========================================================= -->
+        <section id="block-10" class="block-section space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+                <h2 class="text-2xl font-extrabold text-indigo-900">10. Problemas (Números enteros)</h2>
+                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloque 10 de 10</span>
+            </div>
+
+            <div class="exercise-card p-6 rounded-xl shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-lightbulb"></i> Resolución de Problemas con Enteros
+                </div>
+
+                <div class="space-y-3.5 text-slate-800 leading-relaxed">
+                    <p><strong>63.</strong> En un congelador hay una temperatura de 16 °C bajo cero. Fuera hay una temperatura de 14 °C. ¿Cuál es la diferencia de temperatura entre el frigorífico y el exterior?</p>
+                    <p><strong>64.</strong> A las siete de la mañana hacía 3 grados bajo cero. A las 10 de la mañana la temperatura había subido 7 °C y al mediodía subió 5 grados más. A las 7 de la tarde la temperatura bajó 6 °C y a las 11 de la noche había bajado 9 grados más. ¿Qué temperatura hacía a las 11 de la noche?</p>
+                    <p><strong>65.</strong> Claudia sale de su casa y se monta en el ascensor de su edificio. Toquetea todos los botones de forma que este sube cinco plantas, después baja tres, vuelve a subir cuatro, baja ocho, sube siete, baja cinco y por último baja tres, parándose en la segunda planta. ¿En qué planta vive Claudia?</p>
+                    <p><strong>66.</strong> Un repartidor de pizzas gana 36 € cada día y gasta, por término medio, cinco euros en gasolina y 10 € en reparaciones de la moto. Si además recibe diariamente 11 € de propina, ¿cuánto le queda al final del mes (30 días)?</p>
+                    <p><strong>67.</strong> La temperatura más alta durante este invierno en Helsinki ha sido de 4 °C y la más baja, de 26 °C bajo cero. ¿Cuál es la diferencia entre las temperaturas registradas en esta ciudad de Finlandia?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA INFERIOR DE NAVEGACIÓN ENTRE BLOQUES -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200 no-print" id="bottom-nav">
+            <button onclick="prevBlock()" id="prev-btn" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg transition disabled:opacity-40">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Bloque anterior
+            </button>
+            <span id="block-indicator" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Bloque 1 / 10</span>
+            <button onclick="nextBlock()" id="next-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow transition disabled:opacity-40">
+                Siguiente bloque <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-1">
+            <p class="text-slate-200 font-semibold">© 2026 Yanira Hernández González · Todos los derechos reservados.</p>
+            <p>Uso personal y académico. Descarga e impresión autorizadas exclusivamente para el alumnado destinatario. Prohibida su reproducción, modificación o comercialización sin autorización expresa.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentBlock = 1;
+        const totalBlocks = 10;
+
+        function selectBlock(num) {
+            currentBlock = num;
+            document.querySelectorAll('.block-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.block-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-slate-700');
+            });
+
+            document.getElementById('block-' + num).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + num);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-slate-700');
+
+            document.getElementById('bottom-nav').style.display = 'flex';
+            document.getElementById('block-indicator').innerText = `Bloque ${num} / ${totalBlocks}`;
+            document.getElementById('prev-btn').disabled = (num === 1);
+            document.getElementById('next-btn').disabled = (num === totalBlocks);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevBlock() {
+            if (currentBlock > 1) selectBlock(currentBlock - 1);
+        }
+
+        function nextBlock() {
+            if (currentBlock < totalBlocks) selectBlock(currentBlock + 1);
+        }
+
+        function showAllBlocks() {
+            document.querySelectorAll('.block-section').forEach(sec => sec.classList.add('active'));
+            document.querySelectorAll('.block-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('bottom-nav').style.display = 'none';
+        }
+
+        // Inicializar estado de botones
+        document.getElementById('prev-btn').disabled = true;
+    </script>
+</body>
+</html>
